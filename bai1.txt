@@ -1,0 +1,245 @@
+Bài 1: Phân Tích & Lựa Chọn Chiến Lược Tài Liệu Hóa
+Đáp án
+
+Chọn phương án B (Khởi tạo workspace trong Antigravity, index toàn bộ thư mục Guai-api và sử dụng prompt phân tích toàn bộ Checkout Flow).
+
+Phân tích lý do lựa chọn phương án B
+1. Có khả năng hiểu toàn bộ ngữ cảnh (Global Context)
+Antigravity index toàn bộ project trước khi xử lý.
+AI có thể đọc và phân tích mối quan hệ giữa:
+Controller
+Service
+Repository
+Security Filter
+DTO
+Entity
+Exception
+Không chỉ hiểu từng file riêng lẻ mà còn hiểu luồng xử lý xuyên suốt của hệ thống.
+
+→ Đây chính là ưu điểm lớn nhất được học trong Session 10.
+
+2. Phân tích được luồng nghiệp vụ hoàn chỉnh (End-to-End)
+
+Prompt yêu cầu:
+
+"Đọc toàn bộ luồng xử lý từ API endpoint /api/v1/checkout"
+
+AI sẽ tự động:
+
+xác định endpoint
+theo dõi request
+đi qua Security Filter
+xác thực JWT
+chuyển sang Controller
+gọi Service
+truy cập Repository
+xử lý Database
+trả Response
+
+Toàn bộ Checkout Flow được phân tích đầy đủ.
+
+3. Sinh tài liệu SRS đúng chuẩn
+
+Prompt đã yêu cầu:
+
+Pre-conditions
+Main Flow
+Exceptions
+
+Antigravity có thể chuyển trực tiếp logic code thành tài liệu SRS mà không cần người dùng tổng hợp thủ công.
+
+Điều này phù hợp với nội dung Lesson 05 - Tạo tài liệu SRS với Antigravity.
+
+4. Tận dụng khả năng AI-first IDE
+
+Khác với Copilot chỉ hỗ trợ từng đoạn code, Antigravity:
+
+hiểu toàn bộ project
+phân tích dependency
+hiểu package
+hiểu cấu trúc dự án
+hiểu kiến trúc Spring Boot
+
+Đây là đúng sức mạnh của Antigravity đã học trong:
+
+Lesson 01
+Lesson 03
+Lesson 05
+5. Giảm thất thoát ngữ cảnh (Context Loss)
+
+Do toàn bộ workspace đã được index nên AI luôn giữ được:
+
+Business Logic
+Authentication Flow
+Authorization
+Database Flow
+Exception Flow
+
+Không cần copy từng đoạn code.
+
+Phân tích phương án A
+Mô tả
+
+Mở từng file trong VSCode và dùng GitHub Copilot Chat giải thích từng đoạn code.
+
+Hạn chế
+1. Chỉ hiểu ngữ cảnh cục bộ (Local Context)
+
+Copilot chủ yếu phân tích:
+
+file hiện tại
+đoạn code được chọn
+
+Không hiểu toàn bộ project.
+
+2. Dễ mất liên kết nghiệp vụ
+
+Ví dụ:
+
+Checkout Flow gồm
+
+JWT Filter
+↓
+
+Controller
+
+↓
+
+Service
+
+↓
+
+Repository
+
+↓
+
+Payment
+
+↓
+
+Order
+
+Copilot chỉ giải thích từng phần riêng.
+
+Người dùng phải tự nối lại.
+
+3. Mất nhiều thời gian
+
+Quy trình:
+
+mở từng file
+bôi đen
+hỏi AI
+đọc
+ghi chú
+tổng hợp
+
+Tốn nhiều thao tác thủ công.
+
+4. Dễ sai khi tổng hợp
+
+Việc ghép nhiều đoạn giải thích lại với nhau phụ thuộc vào người dùng.
+
+Có thể:
+
+thiếu bước
+sai luồng
+bỏ sót exception
+Phân tích phương án C
+Mô tả
+
+Copy 5 file Java rồi dán vào ChatGPT/Gemini.
+
+Hạn chế
+1. Thất thoát ngữ cảnh rất lớn (Context Loss)
+
+Chỉ có 5 file được đưa vào.
+
+AI không biết:
+
+Entity khác
+DTO
+Config
+Filter khác
+Bean
+Security Config
+Repository liên quan
+Utility
+Service phụ
+
+=> Không có cái nhìn đầy đủ về toàn bộ hệ thống.
+
+2. Dễ vượt giới hạn Context Window
+
+Project thực tế thường:
+
+hàng trăm file
+hàng nghìn dòng code
+
+Không thể copy toàn bộ.
+
+Người dùng buộc phải chọn một số file.
+
+Điều này làm AI thiếu thông tin.
+
+3. Không hiểu Dependency
+
+Ví dụ
+
+CheckoutService
+
+↓
+
+PaymentService
+
+↓
+
+CouponService
+
+↓
+
+InventoryService
+
+↓
+
+NotificationService
+
+Nếu thiếu một file
+
+↓
+
+AI sẽ suy luận.
+
+Có nguy cơ viết sai tài liệu SRS.
+
+4. Không cập nhật theo Workspace
+
+ChatGPT/Gemini chỉ xử lý dữ liệu được dán vào.
+
+Không thể:
+
+đọc project
+tìm file liên quan
+phân tích dependency
+
+như Antigravity.
+
+So sánh ba phương án
+Tiêu chí	Phương án A (VSCode + Copilot)	Phương án B (Antigravity)	Phương án C (ChatGPT/Gemini)
+Hiểu toàn bộ project	❌	✅	❌
+Phân tích nhiều file cùng lúc	Hạn chế	✅	Hạn chế
+Theo dõi Checkout Flow xuyên suốt	❌	✅	Một phần
+Sinh tài liệu SRS trực tiếp	Hạn chế	✅	Có nhưng thiếu ngữ cảnh
+Nguy cơ Context Loss	Cao	Thấp	Rất cao
+Phù hợp Session 10	Trung bình	Tốt nhất	Thấp
+Kết luận
+
+Phương án tối ưu nhất là Phương án B.
+
+Lý do:
+
+Antigravity index toàn bộ workspace nên hiểu được ngữ cảnh toàn cục của dự án.
+Có khả năng phân tích luồng xử lý Checkout từ Controller → Service → Repository → JWT Security Filter một cách xuyên suốt.
+Sinh tài liệu SRS theo đúng định dạng yêu cầu (Pre-conditions, Main Flow, Exceptions).
+Giảm tối đa hiện tượng Context Loss, đảm bảo tài liệu phản ánh chính xác nghiệp vụ của hệ thống.
+Phát huy đầy đủ sức mạnh của Antigravity đã học trong Session 10, đặc biệt là khả năng phân tích toàn bộ dự án và tự động hóa việc tài liệu hóa nghiệp vụ.
